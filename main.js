@@ -144,3 +144,21 @@
     if (n > 1) setInterval(() => { if (auto && seen && !document.hidden) go(cur + 1); }, 6000);
   });
 })();
+
+// 방문자 수(12-14): 들어온 기록 한 줄 남기고, 하단에 오늘·전체 방문자를 작게 표시. 쿠키 없음, 실패해도 조용히 넘어감
+(() => {
+  const SB = "https://yqzrxxepkxmxeukmsqeb.supabase.co/rest/v1/rpc/";
+  const H = { apikey: "sb_publishable_Enr0Eiq0NAyvrPYVaE0qaA_g_onbuqZ", "Content-Type": "application/json" };
+  const post = (fn, body) => fetch(SB + fn, { method: "POST", headers: H, body: JSON.stringify(body || {}), keepalive: true });
+  const el = document.querySelector(".ft-count");
+  post("site_hit", { p_path: location.pathname, p_ref: document.referrer.slice(0, 300) })
+    .catch(() => {})
+    .then(() => post("site_counts"))
+    .then((r) => (r && r.ok ? r.json() : null))
+    .then((c) => {
+      if (!el || !c || c.total == null) return;
+      el.textContent = `Today ${c.today} · Total ${c.total}`;
+      el.hidden = false;
+    })
+    .catch(() => {});
+})();

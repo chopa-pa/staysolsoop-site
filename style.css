@@ -269,3 +269,4 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .gallery figcaption:empty { display: none; }
 .gl-desc { display: flex; flex-direction: column; gap: 1.2em; margin-top: 18px; padding: 0 28px; max-width: 560px; text-align: center; font-size: 16px; color: var(--body); }   /* 11-28 공간 설명 */
 .ft-copy { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 3vw, 48px) 24px; font-size: 12px; color: var(--muted); }   /* 11-19 저작권 문구 */
+.ft-count { margin-left: 10px; font-size: 11px; opacity: .55; letter-spacing: .02em; }   /* 12-14 방문자 수 */
